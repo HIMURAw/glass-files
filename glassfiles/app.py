@@ -75,7 +75,9 @@ class App(Adw.Application):
             css = tint.recolor_css(fh.read())
         # Glass (cam) changes shape too: rounded white frost on top, its colours already final.
         if tint.current().get("round"):
-            with open(os.path.join(HERE, "style-cam.css")) as fh:
+            # iOS (liquid): the same shapes in iOS's own colours.
+            name = "style-ios.css" if tint.current().get("liquid") else "style-cam.css"
+            with open(os.path.join(HERE, name)) as fh:
                 css += fh.read()
         self.css.load_from_string(css)
 
