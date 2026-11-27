@@ -36,8 +36,12 @@ THEMES = {
     # cam's rounded shapes; its own extras where it has them, cam's ("base") elsewhere.
     "fume": {"hue": 28, "sat": 0.95, "lum": 0.9, "accent": "orange", "label": "Smoke", "round": True,
              "base": "cam", "icon_hue": 28, "icon_lum": 0.8, "icon_sat": 0.0},
+    # iOS 27: Liquid Glass in the shell (lensing, specular rim, clear glass), iOS system blue
+    # #0A84FF; cam's shapes and extras underneath (2026-11-27).
+    "ios": {"hue": 211, "sat": 1.0, "lum": 1.0, "accent": "blue", "label": "iOS", "round": True,
+            "liquid": True, "base": "cam", "icon_hue": 211, "icon_lum": 0.9, "icon_sat": 0.0},
 }
-ALIASES = {"glass": "cam", "frosted": "cam", "smoke": "fume", "füme": "fume", "duman": "fume", "turquoise": "turkuaz", "green": "yesil", "yeşil": "yesil", "blue": "mavi", "purple": "mor",
+ALIASES = {"ios27": "ios", "liquid": "ios", "glass": "cam", "frosted": "cam", "smoke": "fume", "füme": "fume", "duman": "fume", "turquoise": "turkuaz", "green": "yesil", "yeşil": "yesil", "blue": "mavi", "purple": "mor",
            "violet": "mor", "grey": "gri", "gray": "gri", "siyah": "gri", "beyaz": "gri", "mono": "gri"}
 
 
