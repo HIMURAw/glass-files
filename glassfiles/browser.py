@@ -437,8 +437,31 @@ class Browser(Gtk.Box):
         self.cv.get_sorter().connect("changed", self._on_header_sort)
 
         scroll = Gtk.ScrolledWindow(child=self.cv, vexpand=True)
+        # Narrow (a window snapped to half a small screen): the fixed columns would squeeze Name down
+        # to a few letters, so they step out one at a time, Type first, then Size, then Date modified.
+        self._fit_width = 0
+        scroll.get_hadjustment().connect("notify::page-size", self._on_list_width)
         self._wire_background(self.cv)
         self.stack.add_named(scroll, "details")
+
+    NAME_MIN = 240
+    FIT_ORDER = (("type", 170), ("size", 90), ("date", 150))
+
+    def _on_list_width(self, adj, _pspec):
+        width = int(adj.get_page_size())
+        if width > 0 and width != self._fit_width:
+            self._fit_width = width
+            GLib.idle_add(self._fit_columns)
+
+    def _fit_columns(self):
+        room = self._fit_width - self.NAME_MIN
+        # Keep the columns that fit, most useful first: Date modified, then Size, then Type.
+        for key, w in reversed(self.FIT_ORDER):
+            fits = room >= w
+            if fits:
+                room -= w
+            self.columns[key].set_visible(fits)
+        return GLib.SOURCE_REMOVE
 
     # ---------- Icons view ----------
 

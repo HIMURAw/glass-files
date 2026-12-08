@@ -2,7 +2,13 @@
 
 A file manager for GNOME, written in Python with GTK 4 and libadwaita, laid out like Windows 11 Explorer: tabs on top, an address bar with breadcrumbs, a command bar, a sidebar and a details pane.
 
-<!-- screenshot: Glass Files window on Downloads in dark mode, grouped by date ("Today", "Yesterday", ...), two tabs open, sidebar with Quick access and a drive usage bar on the left, details pane open on the right with a selected file -->
+![Glass Files in the violet theme](screenshots/files.webp)
+
+<details><summary>In the ios theme</summary>
+
+![Glass Files in the ios theme](screenshots/files-ios.webp)
+
+</details>
 
 Part of [himura-desktop](https://github.com/HIMURAw/himura-desktop), but it works on its own.
 
@@ -138,10 +144,12 @@ Other places it reads: bookmarks come from `~/.config/gtk-3.0/bookmarks` (shared
 
 ## Colour themes
 
-On its own, Glass Files is violet. With the Mor theme from [himura-desktop](https://github.com/HIMURAw/himura-desktop), `tema-rengi` recolours it live: the app watches `~/.config/tema/current.json` and reloads its stylesheet when it changes, no restart needed. Known themes: `turkuaz` (turquoise), `yesil` (green), `mavi` (blue), `mor` (violet), `gri` (grey) and `cam` (glass, which also rounds the corners).
+On its own, Glass Files is violet. It follows the colour theme in `~/.config/tema/current.json` and reloads its stylesheet live when the file changes, no restart needed. The themes are `turkuaz` (turquoise), `yesil` (green), `mavi` (blue), `mor` (violet), `gri` (grey), `cam` (glass: soft blue, rounded corners), `fume` (smoked glass with an amber accent) and `ios` (liquid glass, iOS blue); `ios` also switches to the Inter font and iOS colours.
+
+With [himura-desktop](https://github.com/HIMURAw/himura-desktop), `glass-theme blue` switches every part of the set at once. Without it, write the file yourself:
 
 ```bash
-tema-rengi mavi
+mkdir -p ~/.config/tema && echo '{"name": "mavi"}' > ~/.config/tema/current.json
 ```
 
 ## Troubleshooting

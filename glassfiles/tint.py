@@ -1,4 +1,4 @@
-"""(Copy of ~/.local/src/mor-theme/tema.py.) Colour themes for the whole desktop: one palette, every part recoloured from its violet original.
+"""(Same palette as theme.js in the glass extensions.) Colour themes for the whole desktop: one palette, every part recoloured from its violet original.
 
 The sources stay violet (the original Mor look). Each part runs its colours through recolor():
 colours in the violet family turn to the chosen theme's hue (or to grey); everything else (white

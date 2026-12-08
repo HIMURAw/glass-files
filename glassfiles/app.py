@@ -59,9 +59,9 @@ class App(Adw.Application):
         Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.PREFER_DARK)
         self.css = Gtk.CssProvider()
         self._load_css()
-        # Above the user's gtk.css (800): the Mor theme cuts corners at 45°, the file manager is softer.
+        # Above the user's gtk.css (800): the violet theme cuts corners at 45°, the file manager is softer.
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), self.css, 900)
-        # The colour theme (tema-rengi) changes live: style.css is violet, recoloured on load.
+        # The colour theme (glass-theme) changes live: style.css is violet, recoloured on load.
         os.makedirs(tint.CONFIG.parent, exist_ok=True)
         self._tema = Gio.File.new_for_path(str(tint.CONFIG.parent)).monitor_directory(Gio.FileMonitorFlags.NONE, None)
         self._tema.connect("changed", lambda _m, f, *_: f.get_basename() == "current.json" and self._load_css())
